@@ -9,29 +9,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #1e293b 0%, #0b1220 45%, #070b14 100%);
+      background-attachment: fixed;
+    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } }
+    .nav-link.active { color: #5eead4; }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-200 antialiased">
+<body class="text-slate-200 antialiased">
 
   <!-- NAVBAR -->
-  <nav class="fixed top-0 w-full z-50 bg-slate-950/80 backdrop-blur border-b border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+  <nav class="fixed top-0 w-full z-50 bg-slate-950/70 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-5 h-14 flex items-center justify-between">
       <a href="#home" class="font-bold text-teal-300 tracking-tight">BD</a>
-      <div class="hidden md:flex gap-6 text-sm">
-        <a href="#about" class="text-slate-400 hover:text-teal-300 transition">About</a>
-        <a href="#skills" class="text-slate-400 hover:text-teal-300 transition">Skills</a>
-        <a href="#experience" class="text-slate-400 hover:text-teal-300 transition">Experience</a>
-        <a href="#projects" class="text-slate-400 hover:text-teal-300 transition">Projects</a>
-        <a href="#education" class="text-slate-400 hover:text-teal-300 transition">Education</a>
-        <a href="#contact" class="text-slate-400 hover:text-teal-300 transition">Contact</a>
+      <div class="hidden md:flex gap-5 text-sm">
+        <a href="#about" class="nav-link text-slate-400 hover:text-teal-300 transition">About</a>
+        <a href="#skills" class="nav-link text-slate-400 hover:text-teal-300 transition">Skills</a>
+        <a href="#experience" class="nav-link text-slate-400 hover:text-teal-300 transition">Experience</a>
+        <a href="#projects" class="nav-link text-slate-400 hover:text-teal-300 transition">Projects</a>
+        <a href="#education" class="nav-link text-slate-400 hover:text-teal-300 transition">Education</a>
+        <a href="#contact" class="nav-link text-slate-400 hover:text-teal-300 transition">Contact</a>
       </div>
       <button id="menuBtn" class="md:hidden text-slate-300 text-2xl" aria-label="Toggle menu">☰</button>
     </div>
-    <div id="mobileMenu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-3 flex-col gap-3">
+    <div id="mobileMenu" class="hidden md:hidden bg-slate-900/95 border-t border-slate-800 px-5 py-3 flex-col gap-3">
       <a href="#about" class="text-sm text-slate-300 hover:text-teal-300">About</a>
       <a href="#skills" class="text-sm text-slate-300 hover:text-teal-300">Skills</a>
       <a href="#experience" class="text-sm text-slate-300 hover:text-teal-300">Experience</a>
@@ -42,97 +47,105 @@
   </nav>
 
   <!-- HERO -->
-  <section id="home" class="min-h-screen flex items-center justify-center px-4 pt-16">
+  <section id="home" class="min-h-[85vh] flex items-center justify-center px-5 pt-14">
     <div class="text-center max-w-2xl">
-      <p class="text-teal-300 text-xs md:text-sm tracking-[0.25em] uppercase mb-4">Technical Support Engineer</p>
-      <h1 class="text-4xl md:text-6xl font-bold text-white tracking-tight mb-4">Binginapalli Deepika</h1>
-      <p class="text-slate-400 text-base md:text-lg mb-8 leading-relaxed">
+      <p class="text-teal-300 text-xs tracking-[0.25em] uppercase mb-3">Technical Support Engineer</p>
+      <h1 class="text-4xl md:text-5xl font-bold text-white tracking-tight mb-4">Binginapalli Deepika</h1>
+      <p class="text-slate-400 text-base mb-7 leading-relaxed">
         Application Support (L1/L2) · Java · SQL · Linux · Remote Client Integration
       </p>
-      <div class="flex gap-4 justify-center flex-wrap">
-        <a href="#contact" class="px-6 py-3 bg-teal-300 text-slate-950 font-semibold rounded-lg hover:bg-teal-200 transition">Get in Touch</a>
-        <a href="/Deepika_Resume.pdf" download="Deepika_Resume.pdf" class="px-6 py-3 border border-slate-700 text-slate-200 rounded-lg hover:border-teal-300 hover:text-teal-300 transition">Download Resume</a>
+      <div class="flex gap-3 justify-center flex-wrap">
+        <a href="#contact" class="px-5 py-2.5 bg-teal-300 text-slate-950 font-semibold rounded-lg hover:bg-teal-200 transition shadow-lg shadow-teal-300/10">Get in Touch</a>
+        <a href="/Deepika_Resume.pdf" download="Deepika_Resume.pdf" class="px-5 py-2.5 border border-slate-700 text-slate-200 rounded-lg hover:border-teal-300 hover:text-teal-300 transition">Download Resume</a>
       </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section id="about" class="reveal py-24 px-4 max-w-4xl mx-auto">
-    <h2 class="text-3xl font-bold text-white mb-6">About Me</h2>
-    <p class="text-slate-300 leading-relaxed text-lg">
-      Computer Science and Engineering graduate with hands-on experience in application and technical support, including remote client system integration, configuration of Java-based tools, SQL queries, and customer onboarding. Working knowledge of Linux, Git, GitHub and Jenkins, with project experience in machine learning and NLP. Seeking a Technical Support / Application Support role (L1/L2).
-    </p>
+  <section id="about" class="reveal py-14 px-5 max-w-4xl mx-auto">
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+      <h2 class="text-2xl font-bold text-white mb-4">About Me</h2>
+      <p class="text-slate-300 leading-relaxed">
+        Computer Science and Engineering graduate with hands-on experience in application and technical support, including remote client system integration, configuration of Java-based tools, SQL queries, and customer onboarding. Working knowledge of Linux, Git, GitHub and Jenkins, with project experience in machine learning and NLP. Seeking a Technical Support / Application Support role (L1/L2).
+      </p>
+    </div>
   </section>
 
   <!-- SKILLS -->
-  <section id="skills" class="reveal py-24 px-4 max-w-4xl mx-auto">
-    <h2 class="text-3xl font-bold text-white mb-8">Technical Skills</h2>
-    <div class="flex flex-wrap gap-3">
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Linux</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Git</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">GitHub</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Jenkins</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">SQL</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Generative AI</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">HTML</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">CSS</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Java</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">JavaScript</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Spring Boot</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Android Studio</span>
-      <span class="px-4 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Vibe Coding (AI Coding)</span>
+  <section id="skills" class="reveal py-14 px-5 max-w-4xl mx-auto">
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+      <h2 class="text-2xl font-bold text-white mb-5">Technical Skills</h2>
+      <div class="flex flex-wrap gap-2.5">
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Linux</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Git</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">GitHub</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Jenkins</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">SQL</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Generative AI</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">HTML</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">CSS</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Java</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">JavaScript</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Spring Boot</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Android Studio</span>
+        <span class="px-3.5 py-1.5 rounded-full bg-slate-800/70 border border-slate-700 text-sm hover:border-teal-300 hover:text-teal-300 transition">Vibe Coding (AI Coding)</span>
+      </div>
     </div>
   </section>
 
   <!-- EXPERIENCE -->
-  <section id="experience" class="reveal py-24 px-4 max-w-4xl mx-auto">
-    <h2 class="text-3xl font-bold text-white mb-8">Work Experience</h2>
-    <div class="border-l-2 border-teal-300/30 pl-6 space-y-4">
-      <h3 class="text-xl font-semibold text-white">Technical Support Engineer</h3>
-      <p class="text-teal-300 text-sm">ZennX</p>
-      <ul class="text-slate-300 space-y-2 list-disc list-inside leading-relaxed text-sm md:text-base">
-        <li>Provided application and technical support to customers, integrating client systems remotely using AnyDesk.</li>
-        <li>Configured predefined Java tools on customer systems and used basic SQL queries to sync data to the ZennX cloud server.</li>
-        <li>Performed back-end admin settings to set up products, parties, outstanding balances and invoices.</li>
-        <li>Explained product features to customers, including product and party setup, invoicing, outstanding balance tracking and cloud data sync, and guided them through onboarding and day-to-day usage.</li>
-        <li>Managed customer requests, complaints and support tickets to timely resolution; escalated complex issues to internal teams.</li>
-        <li>Collaborated with colleagues to understand requirements and resolve issues.</li>
-      </ul>
+  <section id="experience" class="reveal py-14 px-5 max-w-4xl mx-auto">
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+      <h2 class="text-2xl font-bold text-white mb-5">Work Experience</h2>
+      <div class="border-l-2 border-teal-300/40 pl-5 space-y-2">
+        <h3 class="text-lg font-semibold text-white">Technical Support Engineer</h3>
+        <p class="text-teal-300 text-sm">ZennX</p>
+        <ul class="text-slate-300 space-y-1.5 list-disc list-inside leading-relaxed text-sm">
+          <li>Provided application and technical support to customers, integrating client systems remotely using AnyDesk.</li>
+          <li>Configured predefined Java tools on customer systems and used basic SQL queries to sync data to the ZennX cloud server.</li>
+          <li>Performed back-end admin settings to set up products, parties, outstanding balances and invoices.</li>
+          <li>Explained product features to customers, including product and party setup, invoicing, outstanding balance tracking and cloud data sync, and guided them through onboarding and day-to-day usage.</li>
+          <li>Managed customer requests, complaints and support tickets to timely resolution; escalated complex issues to internal teams.</li>
+          <li>Collaborated with colleagues to understand requirements and resolve issues.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- PROJECTS -->
-  <section id="projects" class="reveal py-24 px-4 max-w-4xl mx-auto">
-    <h2 class="text-3xl font-bold text-white mb-8">Projects</h2>
-    <div class="grid gap-6 md:grid-cols-2">
-      <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-300/50 transition">
-        <h3 class="text-lg font-semibold text-white mb-1">Sale Suit</h3>
-        <p class="text-slate-400 text-sm leading-relaxed mb-3">Built the Sale Suit sales application using AI coding (vibe coding) and deployed it live on the web.</p>
-        <p class="text-xs text-teal-300 mb-3">AI Coding · Web Deployment</p>
-        <a href="https://salesuitone.onrender.com/" target="_blank" rel="noopener noreferrer" class="text-sm text-teal-300 hover:underline">View Live →</a>
-      </div>
-      <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-300/50 transition">
-        <h3 class="text-lg font-semibold text-white mb-1">Call Fuel</h3>
-        <p class="text-slate-400 text-sm leading-relaxed mb-3">Built the Call Fuel web application using AI coding (vibe coding) and deployed it live on the web.</p>
-        <p class="text-xs text-teal-300 mb-3">AI Coding · Web Deployment</p>
-        <a href="https://call-fuel.onrender.com/" target="_blank" rel="noopener noreferrer" class="text-sm text-teal-300 hover:underline">View Live →</a>
-      </div>
-      <div class="p-6 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-300/50 transition md:col-span-2">
-        <h3 class="text-lg font-semibold text-white mb-1">Fraudulent Job Posting Detection System</h3>
-        <p class="text-xs text-slate-500 mb-2">August 2024</p>
-        <p class="text-slate-400 text-sm leading-relaxed mb-3">Built a machine-learning classification system to identify fraudulent job postings using textual and numerical features. Explored Decision Tree, Random Forest and deep-learning approaches; applied feature engineering and NLP.</p>
-        <p class="text-xs text-teal-300">Python · Scikit-learn · NLP · Machine Learning</p>
+  <section id="projects" class="reveal py-14 px-5 max-w-4xl mx-auto">
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+      <h2 class="text-2xl font-bold text-white mb-5">Projects</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="p-5 rounded-xl bg-slate-800/50 border border-slate-700/80 hover:border-teal-300/50 transition">
+          <h3 class="text-lg font-semibold text-white mb-1">Sale Suit</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-2">Built the Sale Suit sales application using AI coding (vibe coding) and deployed it live on the web.</p>
+          <p class="text-xs text-teal-300 mb-2">AI Coding · Web Deployment</p>
+          <a href="https://salesuitone.onrender.com/" target="_blank" rel="noopener noreferrer" class="text-sm text-teal-300 hover:underline">View Live →</a>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-800/50 border border-slate-700/80 hover:border-teal-300/50 transition">
+          <h3 class="text-lg font-semibold text-white mb-1">Call Fuel</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-2">Built the Call Fuel web application using AI coding (vibe coding) and deployed it live on the web.</p>
+          <p class="text-xs text-teal-300 mb-2">AI Coding · Web Deployment</p>
+          <a href="https://call-fuel.onrender.com/" target="_blank" rel="noopener noreferrer" class="text-sm text-teal-300 hover:underline">View Live →</a>
+        </div>
+        <div class="p-5 rounded-xl bg-slate-800/50 border border-slate-700/80 hover:border-teal-300/50 transition md:col-span-2">
+          <h3 class="text-lg font-semibold text-white mb-1">Fraudulent Job Posting Detection System</h3>
+          <p class="text-xs text-slate-500 mb-2">August 2024</p>
+          <p class="text-slate-400 text-sm leading-relaxed mb-2">Built a machine-learning classification system to identify fraudulent job postings using textual and numerical features. Explored Decision Tree, Random Forest and deep-learning approaches; applied feature engineering and NLP.</p>
+          <p class="text-xs text-teal-300">Python · Scikit-learn · NLP · Machine Learning</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- INTERNSHIP -->
-  <section id="internship" class="reveal py-24 px-4 max-w-4xl mx-auto">
-    <h2 class="text-3xl font-bold text-white mb-8">Internship</h2>
-    <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
+  <section id="internship" class="reveal py-14 px-5 max-w-4xl mx-auto">
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+      <h2 class="text-2xl font-bold text-white mb-5">Internship</h2>
       <h3 class="text-lg font-semibold text-white">Android Developer Virtual Internship</h3>
       <p class="text-teal-300 text-sm mb-3">December 2025 – February 2026</p>
-      <ul class="text-slate-300 space-y-2 list-disc list-inside text-sm leading-relaxed">
+      <ul class="text-slate-300 space-y-1.5 list-disc list-inside text-sm leading-relaxed">
         <li>Developed Android applications using Java/Kotlin and Android Studio; worked with Activities, Intents and Material Design.</li>
         <li>Practised API integration and data storage using SQLite/Firebase, Android lifecycle concepts, UI/UX and debugging.</li>
       </ul>
@@ -140,62 +153,75 @@
   </section>
 
   <!-- EDUCATION -->
-  <section id="education" class="reveal py-24 px-4 max-w-4xl mx-auto">
-    <h2 class="text-3xl font-bold text-white mb-8">Education</h2>
-    <div class="space-y-6">
-      <div class="border-l-2 border-teal-300/30 pl-6">
-        <h3 class="text-lg font-semibold text-white">B.Tech in Computer Science and Engineering</h3>
-        <p class="text-teal-300 text-sm">2021 – 2025</p>
-        <p class="text-slate-400 text-sm">QIS College of Engineering and Technology, Ongole</p>
-      </div>
-      <div class="border-l-2 border-teal-300/30 pl-6">
-        <h3 class="text-lg font-semibold text-white">Intermediate (MPC)</h3>
-        <p class="text-teal-300 text-sm">2019 – 2021</p>
-        <p class="text-slate-400 text-sm">Narayana Junior College, Nellore</p>
-      </div>
-      <div class="border-l-2 border-teal-300/30 pl-6">
-        <h3 class="text-lg font-semibold text-white">SSC</h3>
-        <p class="text-teal-300 text-sm">2018 – 2019</p>
-        <p class="text-slate-400 text-sm">Sri Chaitanya School, Singarayakonda</p>
+  <section id="education" class="reveal py-14 px-5 max-w-4xl mx-auto">
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+      <h2 class="text-2xl font-bold text-white mb-5">Education</h2>
+      <div class="space-y-4">
+        <div class="border-l-2 border-teal-300/40 pl-5">
+          <h3 class="text-base font-semibold text-white">B.Tech in Computer Science and Engineering</h3>
+          <p class="text-teal-300 text-sm">2021 – 2025</p>
+          <p class="text-slate-400 text-sm">QIS College of Engineering and Technology, Ongole</p>
+        </div>
+        <div class="border-l-2 border-teal-300/40 pl-5">
+          <h3 class="text-base font-semibold text-white">Intermediate (MPC)</h3>
+          <p class="text-teal-300 text-sm">2019 – 2021</p>
+          <p class="text-slate-400 text-sm">Narayana Junior College, Nellore</p>
+        </div>
+        <div class="border-l-2 border-teal-300/40 pl-5">
+          <h3 class="text-base font-semibold text-white">SSC</h3>
+          <p class="text-teal-300 text-sm">2018 – 2019</p>
+          <p class="text-slate-400 text-sm">Sri Chaitanya School, Singarayakonda</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- CERTIFICATIONS -->
-  <section id="certifications" class="reveal py-24 px-4 max-w-4xl mx-auto">
-    <h2 class="text-3xl font-bold text-white mb-8">Certifications</h2>
-    <div class="p-6 rounded-xl bg-slate-900 border border-slate-800">
+  <section id="certifications" class="reveal py-14 px-5 max-w-4xl mx-auto">
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+      <h2 class="text-2xl font-bold text-white mb-5">Certifications</h2>
       <p class="text-slate-200">Deloitte Australia – Data Analytics Virtual Internship (Forage)</p>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section id="contact" class="reveal py-24 px-4 max-w-4xl mx-auto">
-    <h2 class="text-3xl font-bold text-white mb-8">Contact</h2>
-    <div class="space-y-4 text-slate-300">
-      <p><span class="text-slate-500 w-20 inline-block">Email</span><a href="mailto:deepikabinginapalli931@gmail.com" class="text-teal-300 hover:underline">deepikabinginapalli931@gmail.com</a></p>
-      <p><span class="text-slate-500 w-20 inline-block">Phone</span><a href="tel:+917207090693" class="text-teal-300 hover:underline">+91 7207090693</a></p>
-      <p><span class="text-slate-500 w-20 inline-block">GitHub</span><a href="https://github.com/BinginapalliDeepika" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">github.com/BinginapalliDeepika</a></p>
+  <section id="contact" class="reveal py-14 px-5 max-w-4xl mx-auto">
+    <div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800/80">
+      <h2 class="text-2xl font-bold text-white mb-5">Contact</h2>
+      <div class="space-y-3 text-slate-300 text-sm">
+        <p><span class="text-slate-500 w-16 inline-block">Email</span><a href="mailto:deepikabinginapalli931@gmail.com" class="text-teal-300 hover:underline">deepikabinginapalli931@gmail.com</a></p>
+        <p><span class="text-slate-500 w-16 inline-block">Phone</span><a href="tel:+917207090693" class="text-teal-300 hover:underline">+91 7207090693</a></p>
+        <p><span class="text-slate-500 w-16 inline-block">GitHub</span><a href="https://github.com/BinginapalliDeepika" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">github.com/BinginapalliDeepika</a></p>
+      </div>
     </div>
   </section>
 
-  <footer class="py-8 text-center text-slate-500 text-sm border-t border-slate-800">
+  <footer class="py-6 text-center text-slate-500 text-sm border-t border-slate-800/80">
     © <span id="year"></span> Binginapalli Deepika. Built with HTML & Tailwind CSS.
   </footer>
 
   <script>
-    // Mobile menu toggle
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
 
-    // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.15 });
+    }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Year
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 100) current = s.id;
+      });
+      navLinks.forEach(l => {
+        l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+      });
+    });
+
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
